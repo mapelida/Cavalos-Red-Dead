@@ -792,14 +792,12 @@ h1,h2,h3,p { margin: 0 }
 }
 .horseshoe {
   flex: none;
-  width: 28px;
-  height: 30px;
+  display: block;
+  width: 34px;
+  height: 34px;
   color: var(--accent);
-  border: 5px solid currentColor;
-  border-top: 0;
-  border-radius: 5px 5px 55% 55%;
-  background: radial-gradient(circle,currentColor 1.2px,transparent 1.5px) center 90%/5px 5px no-repeat;
 }
+.horseshoe-nail-holes { fill: var(--mast) }
 .main-tabs { display: flex; align-self: stretch; gap: clamp(12px,1.9vw,26px) }
 .main-tabs button {
   position: relative;
@@ -1049,7 +1047,7 @@ footer a { margin-right: 12px }
 }
 @media (max-width: 480px) {
   .brand { font-size: clamp(.74rem,3.45vw,.95rem); gap: 7px }
-  .horseshoe { width: 23px; height: 25px; border-width: 4px; border-top: 0 }
+  .horseshoe { width: 26px; height: 26px }
   .theme-toggle { font-size: .71rem; min-height: 36px; gap: 5px; padding-inline: 8px }
   .hero .wrap { padding-block: 40px 32px }
   h1 { max-width: 12ch }
@@ -1213,7 +1211,23 @@ input.stable-name:not([type="checkbox"]) {
 <body>
 <header class="mast">
   <div class="wrap">
-    <div class="brand"><span class="horseshoe" aria-hidden="true"></span>Caderno de Cavalos</div>
+    <div class="brand">
+      <svg class="horseshoe" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+        <path fill="currentColor" d="M8 2.7 13 5a1.7 1.7 0 0 1 .8 2.2C12 11 10.6 15 10.6 19.2c0 5.9 3.5 10.9 9.4 10.9s9.4-5 9.4-10.9c0-4.2-1.4-8.2-3.2-12a1.7 1.7 0 0 1 .8-2.2l5-2.3a1.8 1.8 0 0 1 2.4.9c2.4 4.8 3.7 10.3 3.7 15.6C38.1 29.8 31 38 20 38S1.9 29.8 1.9 19.2c0-5.3 1.3-10.8 3.7-15.6A1.8 1.8 0 0 1 8 2.7Z"/>
+        <path d="M7.2 7.6a31 31 0 0 0-2.6 11.6c0 9 6 16.4 15.4 16.4s15.4-7.4 15.4-16.4a31 31 0 0 0-2.6-11.6" fill="none" stroke="var(--mast)" stroke-width="1.2" opacity=".28"/>
+        <g class="horseshoe-nail-holes">
+          <rect x="6.7" y="10.4" width="2.9" height="3.6" rx=".65" transform="rotate(16 8.15 12.2)"/>
+          <rect x="30.4" y="10.4" width="2.9" height="3.6" rx=".65" transform="rotate(-16 31.85 12.2)"/>
+          <rect x="5.2" y="17.2" width="2.9" height="3.6" rx=".65"/>
+          <rect x="31.9" y="17.2" width="2.9" height="3.6" rx=".65"/>
+          <rect x="7" y="24.1" width="2.9" height="3.6" rx=".65" transform="rotate(-29 8.45 25.9)"/>
+          <rect x="30.1" y="24.1" width="2.9" height="3.6" rx=".65" transform="rotate(29 31.55 25.9)"/>
+          <rect x="12.6" y="29.8" width="2.9" height="3.6" rx=".65" transform="rotate(-52 14.05 31.6)"/>
+          <rect x="24.5" y="29.8" width="2.9" height="3.6" rx=".65" transform="rotate(52 25.95 31.6)"/>
+        </g>
+      </svg>
+      Caderno de Cavalos
+    </div>
     <nav class="main-tabs" aria-label="Páginas do caderno">
       <button id="show-catalog" type="button" aria-controls="catalog-panel" aria-pressed="true">Catálogo</button>
       <button id="show-map" type="button" aria-controls="map-panel" aria-pressed="false">Mapa dos cavalos</button>
