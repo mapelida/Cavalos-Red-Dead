@@ -6,6 +6,27 @@
 <meta name="color-scheme" content="dark light">
 <script>
 const themeKey = 'caderno-cavalos-rdr2-tema';
+const storageKey = 'caderno-cavalos-rdr2-v1';
+const stableStorageKey = 'caderno-cavalos-rdr2-encaixes-v1';
+const newSite = 'https://caderno-de-cavalos.mapelida0010.workers.dev/';
+const legacyRedirectKey = 'caderno-cavalos-usar-site-novo';
+const legacySite = location.origin === 'https://mapelida.github.io'
+  && /^\/Cavalos-Red-Dead\/(?:index\.html)?$/i.test(location.pathname);
+
+if (legacySite && !new URLSearchParams(location.search).has('backup')) {
+  try {
+    const savedRecords = JSON.parse(localStorage.getItem(storageKey) || '{}');
+    const hasCollection = Object.values(savedRecords || {}).some(row =>
+      row?.owned || row?.desired || row?.name || row?.note);
+    if (localStorage.getItem(legacyRedirectKey) === 'true'
+        || (!hasCollection && localStorage.getItem(stableStorageKey) === null)) {
+      location.replace(newSite);
+    }
+  } catch {
+    // Keep the old page available for export when the browser cannot read local progress.
+  }
+}
+
 try {
   if (localStorage.getItem(themeKey) === 'light') document.documentElement.dataset.theme = 'light';
 } catch {
@@ -1175,6 +1196,9 @@ input.stable-name:not([type="checkbox"]) {
 .horse-map .leaflet-control-attribution a { color: var(--accent) }
 .mast-actions { display:flex; gap:6px; margin-left:auto }
 .mast-actions .theme-toggle { margin-left:0 }
+.legacy-move { padding-block:16px; background:var(--surface); border-bottom:1px solid var(--rule) }
+.legacy-move .wrap { display:grid; gap:8px }
+.legacy-move .file-tools { margin:0 }
 .account-dialog { width:min(420px,calc(100% - 28px)); max-height:calc(100% - 28px); margin:auto; padding:24px; background:var(--surface); color:var(--ink); border:1px solid var(--rule); border-radius:6px }
 .account-dialog::backdrop { background:#17100cb0 }
 .account-head,.account-actions { display:flex; align-items:center; justify-content:space-between; gap:10px }
@@ -1203,6 +1227,16 @@ input.stable-name:not([type="checkbox"]) {
     </div>
   </div>
 </header>
+<section id="legacy-move" class="legacy-move" aria-labelledby="legacy-title" hidden>
+  <div class="wrap">
+    <h2 id="legacy-title" class="panel-title">O caderno mudou de endereço</h2>
+    <p>Para levar seus cavalos, exporte o progresso aqui e use o backup ao criar sua conta no site novo.</p>
+    <div class="file-tools">
+      <button id="legacy-export" type="button">Exportar progresso</button>
+      <a id="legacy-continue" class="filter">Abrir o site novo</a>
+    </div>
+  </div>
+</section>
 <dialog id="account-dialog" class="account-dialog" aria-labelledby="account-title">
   <div class="account-head">
     <h2 id="account-title" class="panel-title">Minha conta</h2>
@@ -1399,8 +1433,6 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 const horses = JSON.parse(document.getElementById('horse-data').textContent);
 const labels = { wild:'Vida selvagem', stable:'Estábulo', mission:'Missão / história', encounter:'Encontro / NPC', wagon:'Carroça' };
 const groups = { wild:'Só na natureza', stable:'Só no estábulo', mission:'Só em missão / história', other:'Carroças e encontros', mixed:'Várias formas de obtenção' };
-const storageKey = 'caderno-cavalos-rdr2-v1';
-const stableStorageKey = 'caderno-cavalos-rdr2-encaixes-v1';
 const defaultStableCuts = [
   'american-standardbred-buckskin',
   'kentucky-saddler-buttermilk-buckskin', 'kentucky-saddler-chestnut-pinto',
@@ -2251,13 +2283,23 @@ $('account-logout').addEventListener('click', async () => {
   }
 });
 
-accountRequest('session').then(data => {
-  if (data.username) enterAccount(data);
-  else showAccount(null);
-  $('account-open').hidden = false;
-}).catch(() => {
-  // A cópia estática continua funcionando com o progresso local.
-});
+if (legacySite) {
+  $('legacy-move').hidden = false;
+  $('legacy-export').addEventListener('click', () => $('export').click());
+  const link = $('legacy-continue');
+  link.href = newSite;
+  link.addEventListener('click', () => {
+    try { localStorage.setItem(legacyRedirectKey, 'true'); } catch { /* A próxima visita ainda pode abrir esta página. */ }
+  });
+} else {
+  accountRequest('session').then(data => {
+    if (data.username) enterAccount(data);
+    else showAccount(null);
+    $('account-open').hidden = false;
+  }).catch(() => {
+    // A cópia estática continua funcionando com o progresso local.
+  });
+}
 
 function checkSync() {
   if (!document.hidden) syncCollection();
