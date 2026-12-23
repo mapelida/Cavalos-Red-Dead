@@ -12,7 +12,11 @@ const derive = promisify(scrypt);
 const hashPassword = (password, salt) => derive(password, salt, 64, { N: 2 ** 14, r: 8, p: 5, maxmem: 32 * 1024 ** 2 });
 const hashToken = token => createHash('sha256').update(token).digest('hex');
 const isObject = value => value && typeof value === 'object' && !Array.isArray(value);
-const routes = new Set(['GET /api/session', 'POST /api/register', 'POST /api/login', 'POST /api/logout', 'PATCH /api/collection']);
+const routes = new Set([
+  'GET /api/session', 'POST /api/register', 'POST /api/login', 'POST /api/logout',
+  'PATCH /api/collection', 'GET /api/public-stables', 'PATCH /api/sharing'
+]);
+const publicPageSize = 30;
 
 function json(body, status = 200, cookie) {
   const headers = { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' };
@@ -30,7 +34,7 @@ function sessionCookie(value, age) {
 
 async function readBody(request) {
   if (request.headers.get('Content-Type')?.split(';')[0] !== 'application/json') fail(415, 'Formato inválido.');
-  const cap = 5 * 1024 ** 2;
+  const cap = 6 * 1024 ** 2;
   if (!request.body || Number(request.headers.get('Content-Length')) > cap) fail(413, 'Coleção grande demais.');
   const reader = request.body.getReader();
   const decoder = new TextDecoder();
@@ -109,6 +113,9 @@ export class CollectionStore extends DurableObject {
         token_hash TEXT PRIMARY KEY, username TEXT NOT NULL REFERENCES accounts(username), expires INTEGER NOT NULL
       );
       CREATE INDEX IF NOT EXISTS sessions_expires ON sessions(expires);
+      CREATE TABLE IF NOT EXISTS public_stables (
+        username TEXT PRIMARY KEY REFERENCES accounts(username) ON DELETE CASCADE
+      );
     `);
   }
 
@@ -119,11 +126,34 @@ export class CollectionStore extends DurableObject {
   }
 
   collection(username) {
-    const account = this.sql.exec('SELECT stable_cuts FROM accounts WHERE username = ?', username).one();
+    const account = this.sql.exec(`
+      SELECT stable_cuts, EXISTS(SELECT 1 FROM public_stables WHERE username = ?1) AS public_stable
+      FROM accounts WHERE username = ?1
+    `, username).one();
     const horses = this.sql.exec('SELECT horse_id, owned, desired, name, note FROM records WHERE username = ?', username);
     const records = Object.fromEntries(horses.toArray().filter(horse => horseIds.has(horse.horse_id))
       .map(({ horse_id, owned, desired, name, note }) => [horse_id, { owned: Boolean(owned), desired: Boolean(desired), name, note }]));
-    return { username, records, stableCuts: JSON.parse(account.stable_cuts) };
+    return { username, records, stableCuts: JSON.parse(account.stable_cuts), publicStable: Boolean(account.public_stable) };
+  }
+
+  publicStables(params) {
+    const username = params.get('username');
+    if (username !== null) {
+      if (!usernamePattern.test(username) || !this.sql.exec(
+        'SELECT username FROM public_stables WHERE username = ?', username
+      ).toArray().length) fail(404, 'Estábulo indisponível.');
+      const horses = this.sql.exec(
+        'SELECT horse_id AS id, name FROM records WHERE username = ? AND owned = 1 ORDER BY horse_id', username
+      ).toArray().filter(horse => horseIds.has(horse.id));
+      return { username, horses };
+    }
+    const after = params.get('after') || '';
+    if (after && !usernamePattern.test(after)) fail(400, 'Página inválida.');
+    const rows = this.sql.exec(
+      'SELECT username FROM public_stables WHERE username > ? ORDER BY username LIMIT ?', after, publicPageSize + 1
+    ).toArray();
+    const players = rows.slice(0, publicPageSize).map(row => row.username);
+    return { players, next: rows.length > publicPageSize ? players.at(-1) : null };
   }
 
   saveChanges(username, changes) {
@@ -205,7 +235,8 @@ export class CollectionStore extends DurableObject {
 
   async fetch(request) {
     try {
-      const path = new URL(request.url).pathname;
+      const { pathname: path, searchParams } = new URL(request.url);
+      if (path === '/api/public-stables') return json(this.publicStables(searchParams));
       const token = request.headers.get('Cookie')?.split(/;\s*/).find(cookie => cookie.startsWith(cookieName + '='))?.slice(cookieName.length + 1);
       const tokenHash = /^[a-f0-9]{64}$/.test(token || '') ? hashToken(token) : null;
       if (path === '/api/register' || path === '/api/login') {
@@ -223,6 +254,13 @@ export class CollectionStore extends DurableObject {
       const body = await readBody(request);
       const username = this.sessionUser(tokenHash);
       if (!username || body.username !== username) fail(401, 'Entre novamente para sincronizar.');
+      if (path === '/api/sharing') {
+        if (typeof body.publicStable !== 'boolean') fail(400, 'Preferência inválida.');
+        this.sql.exec(body.publicStable
+          ? 'INSERT OR IGNORE INTO public_stables VALUES (?)'
+          : 'DELETE FROM public_stables WHERE username = ?', username);
+        return json({ username, publicStable: body.publicStable });
+      }
       const changes = readChanges(body);
       this.ctx.storage.transactionSync(() => this.saveChanges(username, changes));
       return json(this.collection(username));
