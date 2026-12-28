@@ -847,8 +847,8 @@ h1,h2,h3,p { margin: 0 }
 .hero::before {
   inset-inline-start: max(41%,calc(100% - 900px));
   background: linear-gradient(90deg,var(--hero-bg),transparent 21%),url("cavalos-banner-4k.jpg") center 62% / cover no-repeat;
-  transform: scale(1.12);
-  transform-origin: center 62%;
+  transform: scale(1.48);
+  transform-origin: 24% 58%;
 }
 .hero::after { background: var(--hero-shade) }
 .hero .wrap {
@@ -1035,7 +1035,7 @@ footer { background: var(--mast); border-top: 1px solid var(--rule); color: var(
 footer a { margin-right: 12px }
 @media (max-width: 1000px) {
   .grid { grid-template-columns: repeat(2,minmax(0,1fr)) }
-  .hero::before { background-position: 66% 53%; transform-origin: 66% 53% }
+  .hero::before { background-position: 52% 55%; transform: scale(1.30) }
 }
 @media (max-width: 850px) {
   .mast .wrap { flex-wrap: wrap; gap: 0 10px; padding-top: 9px }
@@ -1045,9 +1045,9 @@ footer a { margin-right: 12px }
 @media (max-width: 740px) {
   .hero::before {
     inset-inline-start: 0;
-    background: url("cavalos-banner-4k.jpg") center 62% / cover no-repeat;
-    transform: scale(1.08);
-    transform-origin: center 62%;
+    background: url("cavalos-banner-4k.jpg") 42% 56% / cover no-repeat;
+    transform: scale(1.16);
+    transform-origin: 42% 56%;
   }
   .hero .wrap { min-height: 225px }
   .hero::after { background: var(--hero-mobile) }
