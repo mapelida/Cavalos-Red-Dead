@@ -11,5 +11,7 @@ await mkdir(assets, { recursive: true });
 await Promise.all([
   writeFile(new URL('horse-ids.json', build), JSON.stringify(JSON.parse(horseData[1]).map(horse => horse.id))),
   writeFile(new URL('index.html', assets), html),
-  copyFile(new URL('cavalos-banner-4k.jpg', root), new URL('cavalos-banner-4k.jpg', assets))
+  ...['cavalos-banner-4k.jpg', 'cavalos-banner-noite.png'].map(filename =>
+    copyFile(new URL(filename, root), new URL(filename, assets))
+  )
 ]);
