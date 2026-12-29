@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Caderno do Oeste — Red Dead Redemption 2</title>
+  <script>
+    try {
+      document.documentElement.dataset.theme = localStorage.getItem('caderno-cavalos-rdr2-tema') === 'light' ? 'light' : 'dark';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <script src="tracker.js" defer></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="wrap mast-layout">
+      <a class="brand" href="#inicio"><span class="brand-mark" aria-hidden="true">✦</span> Caderno do Oeste</a>
+      <nav aria-label="Menu principal">
+        <a href="#inicio">Início</a>
+        <a href="#checklist">Checklist</a>
+        <a href="/cavalos/">Cavalos</a>
+      </nav>
+      <button class="theme-toggle" id="theme-toggle" type="button"></button>
+    </div>
+  </header>
+  <main id="inicio">
+    <section class="hero" aria-labelledby="titulo">
+      <div class="wrap hero-content">
+        <p class="eyebrow">Red Dead Redemption 2</p>
+        <h1 id="titulo">Rumo à <span>platina</span></h1>
+        <p class="hero-copy">Acompanhe missões, coleções e troféus em um só lugar. Marque o que já fez e descubra por onde continuar.</p>
+        <a class="button primary" href="#checklist">Abrir checklist</a>
+      </div>
+    </section>
+    <div class="wrap dashboard">
+      <section id="progresso" aria-labelledby="progresso-titulo">
+        <div class="section-heading">
+          <div>
+            <h2 id="progresso-titulo">Seu progresso</h2>
+            <p>Escolha uma área para ver suas pendências.</p>
+          </div>
+          <div class="overall">
+            <div><strong id="overall-percent">0%</strong><span id="overall-count">0 de 16 objetivos</span></div>
+            <progress id="overall-bar" aria-label="Progresso geral do checklist" max="16" value="0"></progress>
+          </div>
+        </div>
+        <div class="category-grid" id="category-grid"></div>
+      </section>
+      <div class="workbench">
+        <section id="checklist" class="panel checklist" aria-labelledby="checklist-titulo">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Checklist</p>
+              <h2 id="checklist-titulo">História e missões</h2>
+            </div>
+            <label class="pending"><input id="pending-only" type="checkbox"> Só pendentes</label>
+          </div>
+          <div id="task-list"></div>
+          <label class="notes" for="notes">Anotações da área</label>
+          <textarea id="notes" rows="2" placeholder="Ex.: onde parei ou o que quero fazer na próxima sessão"></textarea>
+          <p class="save-status" id="save-status" aria-live="polite">Progresso salvo neste navegador</p>
+        </section>
+        <aside id="cavalos" class="panel horse-panel" aria-labelledby="cavalos-titulo">
+          <div class="horse-art"></div>
+          <div class="horse-content">
+            <h2 id="cavalos-titulo">Caderno de Cavalos</h2>
+            <p>Organize suas pelagens e acompanhe a coleção nos modos História e Online.</p>
+            <a class="button secondary" href="/cavalos/">Abrir caderno de cavalos</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+  <footer><div class="wrap"><strong>Caderno do Oeste</strong><a href="#inicio">Voltar ao topo ↑</a></div></footer>
+</body>
+</html>

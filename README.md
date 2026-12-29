@@ -1,6 +1,6 @@
 # Cavalos-Red-Dead
 
-Um caderno para acompanhar minha coleção de cavalos no Red Dead 2.
+O Caderno do Oeste reúne o checklist de platina de Red Dead Redemption 2 em `/` e o Caderno de Cavalos em `/cavalos/`. O checklist e as anotações do guia ficam salvos no navegador. A conta e a coleção de cavalos continuam no mesmo domínio.
 
 ## Rodar localmente
 

@@ -8,7 +8,7 @@
 const themeKey = 'caderno-cavalos-rdr2-tema';
 const storageKey = 'caderno-cavalos-rdr2-v1';
 const stableStorageKey = 'caderno-cavalos-rdr2-encaixes-v1';
-const newSite = 'https://caderno-de-cavalos.mapelida0010.workers.dev/';
+const newSite = 'https://caderno-de-cavalos.mapelida0010.workers.dev/cavalos/';
 const legacyRedirectKey = 'caderno-cavalos-usar-site-novo';
 const legacySite = location.origin === 'https://mapelida.github.io'
   && /^\/Cavalos-Red-Dead\/(?:index\.html)?$/i.test(location.pathname);
@@ -805,7 +805,7 @@ h1,h2,h3,p { margin: 0 }
 }
 .horseshoe-nail-holes { fill: var(--mast) }
 .main-tabs { display: flex; align-self: stretch; gap: clamp(12px,1.9vw,26px) }
-.main-tabs button {
+.main-tabs :is(a,button) {
   position: relative;
   border: 0;
   background: transparent;
@@ -813,7 +813,8 @@ h1,h2,h3,p { margin: 0 }
   color: var(--muted);
   font-weight: 700;
 }
-.main-tabs button:hover,.main-tabs button[aria-pressed="true"] { color: var(--ink) }
+.main-tabs a { display: inline-flex; align-items: center; text-decoration: none }
+.main-tabs :is(a,button):hover,.main-tabs button[aria-pressed="true"] { color: var(--ink) }
 .main-tabs button[aria-pressed="true"]::after {
   content: "";
   position: absolute;
@@ -1042,7 +1043,7 @@ footer a { margin-right: 12px }
 @media (max-width: 850px) {
   .mast .wrap { flex-wrap: wrap; gap: 0 10px; padding-top: 9px }
   .main-tabs { order: 1; width: 100%; flex-wrap: wrap; gap: 0 clamp(7px,2vw,20px); font-size: .87rem }
-  .main-tabs button { min-height: 41px }
+  .main-tabs :is(a,button) { min-height: 41px }
 }
 @media (max-width: 740px) {
   .hero::before {
@@ -1270,6 +1271,7 @@ input.stable-name:not([type="checkbox"]) {
       Caderno de Cavalos
     </div>
     <nav class="main-tabs" aria-label="Páginas do caderno">
+      <a id="guide-home" href="/">Início</a>
       <button id="show-catalog" type="button" aria-controls="catalog-panel" aria-pressed="true">Catálogo</button>
       <button id="show-map" type="button" aria-controls="map-panel" aria-pressed="false">Mapa dos cavalos</button>
       <button id="show-stable" type="button" aria-controls="stable-panel" aria-pressed="false">Estábulo</button>
@@ -2475,6 +2477,7 @@ $('account-logout').addEventListener('click', async () => {
 });
 
 if (legacySite) {
+  $('guide-home').href = new URL('/', newSite).href;
   $('legacy-move').hidden = false;
   $('legacy-export').addEventListener('click', () => $('export').click());
   const link = $('legacy-continue');

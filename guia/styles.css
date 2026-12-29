@@ -1,0 +1,167 @@
+:root {
+  color-scheme: dark;
+  --page: #15110f;
+  --mast: #191411;
+  --surface: #221a16;
+  --inset: #1c1613;
+  --wash: #382720;
+  --ink: #f5e7d4;
+  --muted: #c4af9a;
+  --rule: #5b4238;
+  --accent: #f28c77;
+  --accent-line: #aa4939;
+  --action: #a43d2e;
+  --action-ink: #fff3e2;
+  --grain: #fff1d805;
+  --horse-image: url("cavalos-noite.jpg");
+  --display: Rockwell, "Roboto Slab", Georgia, serif;
+  --ui: system-ui, sans-serif;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --page: #f0e4ce;
+  --mast: #e9d8bb;
+  --surface: #fcf3e2;
+  --inset: #f6e9d3;
+  --wash: #ead8bb;
+  --ink: #39251c;
+  --muted: #6d5142;
+  --rule: #b59b82;
+  --accent: #922e22;
+  --accent-line: #a55843;
+  --grain: #41270b08;
+  --horse-image: url("cavalos-dia.jpg");
+}
+*, *::before, *::after { box-sizing: border-box }
+html { scroll-behavior: smooth }
+body {
+  margin: 0;
+  background: repeating-linear-gradient(118deg, var(--grain) 0 1px, transparent 1px 6px), var(--page);
+  color: var(--ink);
+  font: 1rem/1.5 var(--ui);
+}
+a { color: inherit }
+button, input { font: inherit }
+button { color: inherit; cursor: pointer }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px }
+h1, h2, p { margin: 0 }
+h1, h2 { font-family: var(--display); font-weight: 900 }
+h2 { line-height: 1.16 }
+.wrap { width: min(1192px, calc(100% - 80px)); margin-inline: auto }
+.mast { background: var(--mast); border-bottom: 2px solid var(--accent-line) }
+.mast-layout { min-height: 69px; display: flex; align-items: center; gap: clamp(24px, 4.4vw, 67px) }
+.brand { display: flex; align-items: center; gap: 9px; font: 900 1.13rem/1 var(--display); text-transform: uppercase; text-decoration: none }
+.brand-mark { color: var(--accent); font-size: 1.8rem; line-height: 1 }
+.mast nav { display: flex; gap: 26px; align-self: stretch }
+.mast nav a { display: grid; align-items: center; padding: 0 3px; text-decoration: none; color: var(--muted); font-size: .9rem; font-weight: 700; border-block: 3px solid transparent }
+.mast nav a:first-child { color: var(--ink); border-bottom-color: var(--accent) }
+.mast nav a:hover { color: var(--accent) }
+.theme-toggle { margin-left: auto; padding: 8px 12px; border: 1px solid var(--rule); border-radius: 4px; background: var(--surface); font-size: .8rem; font-weight: 750 }
+.theme-toggle:hover { background: var(--wash) }
+.hero {
+  color: #fff0d8;
+  background:
+    linear-gradient(90deg, #391611 0%, #391611f7 28%, #391611b3 49%, #3c20113a 73%, #24130d1f),
+    linear-gradient(0deg, #21120d91, transparent 46%),
+    #391611 url("capa-oeste.jpg") center 55% / cover no-repeat;
+  border-bottom: 2px solid var(--accent-line);
+}
+.hero-content { display: grid; align-content: center; justify-items: start; min-height: 426px; padding-block: 63px }
+.eyebrow { font-size: .77rem; letter-spacing: .16em; font-weight: 850; text-transform: uppercase; color: var(--accent) }
+.hero .eyebrow { color: #ffc0a4; display: flex; align-items: center; gap: 14px }
+.hero .eyebrow::after { content: ""; width: 60px; height: 2px; background: #d0715e }
+.hero h1 { margin-block: 13px 15px; font-size: clamp(3.4rem, 7vw, 6.7rem); line-height: .95; letter-spacing: -.045em; text-transform: uppercase; max-width: 10ch; text-wrap: balance }
+.hero h1 span { display: block }
+.hero-copy { max-width: 42ch; font: 1.16rem/1.5 Georgia, serif; color: #f5e0cb }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 9px 16px; border: 1px solid transparent; border-radius: 4px; font-size: .86rem; font-weight: 800; text-decoration: none }
+.primary { margin-top: 23px; color: var(--action-ink); background: var(--action); border-color: #c06a57 }
+.primary:hover { background: #b64837 }
+.secondary { color: var(--accent); border-color: var(--rule) }
+.secondary:hover { background: var(--wash) }
+.dashboard { padding-block: 37px 48px }
+.section-heading { display: flex; justify-content: space-between; gap: 16px 28px; align-items: end; margin-bottom: 20px }
+.section-heading h2 { font-size: clamp(1.65rem, 3vw, 2.25rem) }
+.section-heading p, .horse-content p { color: var(--muted); margin-top: 5px }
+.overall { width: min(100%, 260px); flex-shrink: 0 }
+.overall div { display: flex; gap: 10px; align-items: baseline; justify-content: space-between }
+.overall strong { color: var(--accent); font: 900 1.45rem/1 var(--display) }
+.overall span { color: var(--muted); font-size: .78rem }
+progress { appearance: none; width: 100%; height: 6px; overflow: hidden; border: 0; border-radius: 8px; display: block; margin-top: 9px; background: var(--wash); color: var(--accent) }
+progress::-webkit-progress-bar { background: var(--wash) }
+progress::-webkit-progress-value { background: var(--accent); border-radius: 8px }
+progress::-moz-progress-bar { background: var(--accent); border-radius: 8px }
+.category-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px }
+.category {
+  text-align: left;
+  min-width: 0;
+  padding: 15px 16px 14px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+}
+.category:hover, .category[aria-pressed="true"] { background: var(--wash); border-color: var(--accent-line) }
+.category[aria-pressed="true"] { box-shadow: inset 0 2px var(--accent-line) }
+.category-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px }
+.category-icon { color: var(--accent); width: 26px; height: 26px; display: grid; place-items: center; font-size: 1.3rem; font-weight: 800 }
+.category-count { color: var(--muted); font-size: .75rem; font-weight: 750 }
+.category-title { display: block; font: 900 1.08rem/1.2 var(--display) }
+.category progress { margin-top: 13px; height: 4px }
+.category[aria-pressed="true"] progress { background: var(--surface) }
+.category[aria-pressed="true"] progress::-webkit-progress-bar { background: var(--surface) }
+.workbench { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); gap: 18px; align-items: start; margin-top: 22px }
+.panel { background: var(--surface); border: 1px solid var(--rule); border-radius: 5px; overflow: hidden; scroll-margin-top: 20px }
+.checklist { padding: 22px 24px 17px }
+.panel-heading { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: end; justify-content: space-between; padding-bottom: 16px; border-bottom: 1px solid var(--rule) }
+.panel-heading h2, .horse-content h2 { font-size: clamp(1.35rem, 2.25vw, 1.78rem); margin-top: 4px }
+.pending { display: flex; align-items: center; gap: 7px; color: var(--muted); font-size: .82rem; cursor: pointer }
+input[type="checkbox"] { margin: 0; height: 1rem; width: 1rem; accent-color: var(--action); flex: none; cursor: pointer }
+.task { display: flex; gap: 12px; align-items: center; min-height: 49px; padding: 8px 0; border-bottom: 1px solid var(--rule); font-size: .9rem; cursor: pointer }
+.task:has(:checked) span { text-decoration: line-through; color: var(--muted) }
+.task:hover span { color: var(--accent) }
+.save-status, .empty { margin-top: 13px; color: var(--muted); font-size: .77rem }
+.horse-art { height: 149px; background: linear-gradient(0deg, #19110d48, transparent 55%), var(--horse-image) 34% 58% / cover no-repeat, var(--inset) }
+.horse-content { padding: 17px 20px 20px }
+.horse-content p { font-size: .88rem }
+.horse-content .button { margin-top: 14px }
+footer { background: var(--mast); color: var(--muted); border-top: 1px solid var(--rule); font-size: .83rem }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding-block: 18px }
+footer a { text-underline-offset: 3px }
+@media (max-width: 850px) {
+  .wrap { width: calc(100% - 44px) }
+  .mast-layout { gap: 18px }
+  .mast nav { gap: 13px }
+  .hero { background-position: center, center, 61% 55% }
+  .hero-content { min-height: 360px }
+  .category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+}
+@media (max-width: 630px) {
+  .wrap { width: calc(100% - 32px) }
+  .mast-layout { flex-wrap: wrap; padding-top: 12px; gap: 4px 12px }
+  .brand { font-size: 1rem }
+  .mast nav { order: 2; min-height: 42px; width: 100%; gap: 20px }
+  .hero { background-position: center, center, 64% 53% }
+  .hero-content { padding-block: 50px; min-height: 360px }
+  .hero h1 { font-size: clamp(3rem, 13vw, 4.8rem) }
+  .hero-copy { max-width: 27ch; font-size: 1.03rem }
+  .dashboard { padding-block: 26px 32px }
+  .section-heading { align-items: start; flex-direction: column }
+  .category { padding-inline: 12px }
+  .category-title { font-size: 1rem }
+  .workbench { grid-template-columns: minmax(0, 1fr); gap: 14px }
+  .checklist { padding-inline: 16px }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
+.notes { display: block; margin-top: 17px; color: var(--muted); font-size: .83rem; font-weight: 750 }
+textarea {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 9px 10px;
+  background: var(--inset);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  resize: vertical;
+  font: .9rem/1.4 var(--ui);
+}
+textarea::placeholder { color: var(--muted) }
